@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>PharmaClick — Курьер</title>
+  <link rel="stylesheet" href="pharmaclick.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Geologica', sans-serif;
+      background: #f0f4f4;
+      min-width: auto;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── ШАПКА ─── */
+    .app-header {
+      background: var(--white);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 0 var(--outline);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .app-logo { font-size: 22px; font-weight: 900; color: var(--mint3); }
+    .courier-name { font-size: 14px; font-weight: 500; color: var(--mint-text); }
+
+    /* ─── СТАТУС СМЕНЫ ─── */
+    .shift-bar {
+      background: var(--white);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--outline);
+    }
+    .shift-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .4; }
+    }
+    .btn-end-shift {
+      background: none;
+      border: 1px solid var(--outline);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-family: 'Geologica', sans-serif;
+      font-size: 12px;
+      color: var(--outline-text);
+      cursor: pointer;
+    }
+
+    /* ─── ТАБЫ ─── */
+    .tabs {
+      background: var(--white);
+      display: flex;
+      border-bottom: 2px solid var(--outline);
+      position: sticky;
+      top: 61px;
+      z-index: 99;
+    }
+    .tab {
+      flex: 1;
+      padding: 14px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--outline-text);
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: 'Geologica', sans-serif;
+      position: relative;
+      transition: color .2s;
+    }
+    .tab.active { color: var(--mint-text); font-weight: 600; }
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 2px;
+      background: var(--mint-text);
+    }
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--mint-text);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    /* ─── КОНТЕНТ ─── */
+    .content { flex: 1; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .tab-content { display: none; }
+    .tab-content.active { display: flex; flex-direction: column; gap: 12px; }
+
+    /* ─── КАРТОЧКА ЗАКАЗА ─── */
+    .order-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .order-card-header {
+      padding: 16px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--outline);
+    }
+    .order-number { font-size: 16px; font-weight: 700; color: var(--text); }
+    .status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+    }
+    .pill-new { background: #dcfce7; color: #166534; }
+    .pill-transit { background: #fef3c7; color: #92400e; }
+    .pill-done { background: #e0f2fe; color: #0369a1; }
+
+    .order-card-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+
+    .info-row { display: flex; gap: 10px; align-items: flex-start; }
+    .info-icon { color: var(--mint-text); flex-shrink: 0; margin-top: 1px; }
+    .info-text { font-size: 14px; line-height: 1.4; }
+    .info-text strong { display: block; font-size: 12px; color: var(--outline-text); font-weight: 400; margin-bottom: 2px; }
+
+    .comment-box {
+      background: #fff7ed;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #92400e;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .payment-box {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .payment-amount { font-size: 20px; font-weight: 700; color: var(--text); }
+    .payment-method { font-size: 12px; color: var(--outline-text); margin-top: 2px; }
+
+    /* ─── КНОПКИ ДЕЙСТВИЙ ─── */
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 20px 16px; }
+    .action-full { padding: 0 20px 12px; }
+    .btn-action {
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: 'Geologica', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity .2s, transform .1s;
+      width: 100%;
+    }
+    .btn-action:active { transform: scale(.97); }
+    .btn-primary { background: var(--mint1); color: var(--mint-text); }
+    .btn-blue { background: #e0f2fe; color: #0369a1; }
+    .btn-green { background: #dcfce7; color: #166534; }
+    .btn-success { background: var(--mint-text); color: white; font-size: 16px; padding: 16px; }
+    .btn-danger { background: none; border: 1px solid #fecaca; color: #b91c1c; }
+    .btn-pickup { background: var(--mint3); color: var(--mint-text); font-size: 15px; padding: 15px; }
+
+    /* ─── СЕКЦИЯ ЗАБРАТЬ ─── */
+    .pickup-info {
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pharmacy-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f0fdf4;
+      color: var(--mint-text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--mint1);
+      width: fit-content;
+    }
+
+    /* ─── ПУСТОЕ СОСТОЯНИЕ ─── */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+      gap: 12px;
+      color: var(--outline-text);
+      text-align: center;
+    }
+    .empty-state svg { opacity: .3; }
+    .empty-title { font-size: 16px; font-weight: 600; color: var(--text); }
+    .empty-sub { font-size: 14px; }
+
+    /* ─── ИСТОРИЯ ─── */
+    .history-item {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 4px rgba(0,0,0,.05);
+    }
+    .history-left { display: flex; flex-direction: column; gap: 4px; }
+    .history-id { font-size: 15px; font-weight: 600; }
+    .history-meta { font-size: 12px; color: var(--outline-text); }
+    .history-amount { font-size: 16px; font-weight: 700; color: var(--mint-text); }
+
+    /* ─── НИЖНЯЯ НАВИГАЦИЯ ─── */
+    .bottom-nav {
+      background: var(--white);
+      border-top: 1px solid var(--outline);
+      display: flex;
+      position: sticky;
+      bottom: 0;
+      z-index: 100;
+    }
+    .nav-btn {
+      flex: 1;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Geologica', sans-serif;
+      font-size: 11px;
+      color: var(--outline-text);
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color .2s;
+    }
+    .nav-btn.active { color: var(--mint-text); }
+
+    /* ─── ПОПАП ПОДТВЕРЖДЕНИЯ ─── */
+    .confirm-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 500;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .confirm-overlay.open { display: flex; }
+    .confirm-sheet {
+      background: var(--white);
+      border-radius: 20px 20px 0 0;
+      padding: 24px 20px 40px;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .confirm-title { font-size: 18px; font-weight: 700; text-align: center; }
+    .confirm-sub { font-size: 14px; color: var(--outline-text); text-align: center; line-height: 1.5; }
+    .confirm-icon {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+    .confirm-icon.green { background: #dcfce7; }
+    .confirm-icon.red { background: #fee2e2; }
+  </style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<div class="app-header">
+  <div class="app-logo">PharmaClick</div>
+  <div class="courier-name">Иван П.</div>
+</div>
+
+<!-- СТАТУС СМЕНЫ -->
+<div class="shift-bar">
+  <div class="shift-status">
+    <div class="status-dot"></div>
+    На смене
+  </div>
+  <button class="btn-end-shift" onclick="endShift()">Завершить смену</button>
+</div>
+
+<!-- ТАБЫ -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('active', this)">
+    Активные <span class="tab-badge" id="active-count">2</span>
+  </button>
+  <button class="tab" onclick="switchTab('history', this)">История</button>
+</div>
+
+<!-- КОНТЕНТ -->
+<div class="content">
+
+  <!-- АКТИВНЫЕ ЗАКАЗЫ -->
+  <div class="tab-content active" id="tab-active">
+
+    <!-- Заказ 1: Готов к забору -->
+    <div class="order-card" id="order-4588">
+      <div class="order-card-header">
+        <span class="order-number">Заказ #4588</span>
+        <span class="status-pill pill-new">Забрать</span>
+      </div>
+      <div class="order-card-body">
+        <div class="pickup-info">
+          <div class="pharmacy-tag">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+            Аптека №12
+          </div>
+          <div class="info-row">
+            <div class="info-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div class="info-text">ул. Центральная, 5</div>
+          </div>
+        </div>
+      </div>
+      <div class="action-full">
+        <button class="btn-action btn-pickup" onclick="confirmPickup('4588')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg>
+          Заказ забрал
+        </button>
+      </div>
+    </div>
+
+    <!-- Заказ 2: В пути -->
+    <div class="order-card" id="order-4580" style="border-top: 3px solid var(--mint3);">
+      <div class="order-card-header">
+        <span class="order-number">Заказ #4580</span>
+        <span class="status-pill pill-transit">В пути</span>
+      </div>
+      <div class="order-card-body">
+        <div class="info-row">
+          <div class="info-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="info-text">
+            <strong>Адрес доставки</strong>
+            ул. Ленина, д. 10, кв. 45
+          </div>
+        </div>
+        <div class="comment-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Подъезд 2, код домофона: 123
+        </div>
+        <div class="payment-box">
+          <div>
+            <div class="payment-amount">21.47 р.</div>
+            <div class="payment-method">Оплата терминалом</div>
+          </div>
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+      </div>
+      <div class="action-grid">
+        <a href="https://maps.google.com" class="btn-action btn-blue" style="text-decoration:none;">
+          Маршрут
+        </a>
+        <a href="tel:+375291234567" class="btn-action btn-green" style="text-decoration:none;">
+          Позвонить
+        </a>
+      </div>
+      <div style="padding: 0 20px; display: flex; flex-direction: column; gap: 10px; padding-bottom: 16px;">
+        <button class="btn-action btn-success" onclick="confirmDelivered('4580')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Доставлено
+        </button>
+        <button class="btn-action btn-danger" onclick="confirmFailed('4580')">Не доставлен / Отказ</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ИСТОРИЯ -->
+  <div class="tab-content" id="tab-history">
+    <div class="history-item">
+      <div class="history-left">
+        <div class="history-id">Заказ #4575</div>
+        <div class="history-meta">Сегодня, 11:42 • Доставлен</div>
+      </div>
+      <div class="history-amount">1 850 ₽</div>
+    </div>
+    <div class="history-item">
+      <div class="history-left">
+        <div class="history-id">Заказ #4571</div>
+        <div class="history-meta">Сегодня, 10:15 • Доставлен</div>
+      </div>
+      <div class="history-amount">3 200 ₽</div>
+    </div>
+    <div class="history-item">
+      <div class="history-left">
+        <div class="history-id">Заказ #4563</div>
+        <div class="history-meta">Вчера, 18:30 • Отказ</div>
+      </div>
+      <div style="font-size:13px;color:#b91c1c;font-weight:600;">Отказ</div>
+    </div>
+    <div class="history-item">
+      <div class="history-left">
+        <div class="history-id">Заказ #4558</div>
+        <div class="history-meta">Вчера, 16:05 • Доставлен</div>
+      </div>
+      <div class="history-amount">990 ₽</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- НИЖНЯЯ НАВИГАЦИЯ -->
+<div class="bottom-nav">
+  <button class="nav-btn active">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    Заказы
+  </button>
+  <button class="nav-btn">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Карта
+  </button>
+  <button class="nav-btn">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    Профиль
+  </button>
+</div>
+
+<!-- ПОПАП: Доставлено -->
+<div class="confirm-overlay" id="overlay-delivered">
+  <div class="confirm-sheet">
+    <div class="confirm-icon green">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <div class="confirm-title">Заказ доставлен?</div>
+    <div class="confirm-sub">Подтвердите успешную доставку.<br>Деньги получены от клиента.</div>
+    <button class="btn-action btn-success" onclick="finishDelivery()">Подтвердить доставку</button>
+    <button class="btn-action" style="background:var(--bg);color:var(--text);" onclick="closeOverlay()">Отмена</button>
+  </div>
+</div>
+
+<!-- ПОПАП: Не доставлен -->
+<div class="confirm-overlay" id="overlay-failed">
+  <div class="confirm-sheet">
+    <div class="confirm-icon red">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </div>
+    <div class="confirm-title">Причина недоставки</div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <button class="btn-action btn-danger" onclick="markFailed('Клиент недоступен')">Клиент недоступен</button>
+      <button class="btn-action btn-danger" onclick="markFailed('Отказ от заказа')">Отказ от заказа</button>
+      <button class="btn-action btn-danger" onclick="markFailed('Неверный адрес')">Неверный адрес</button>
+    </div>
+    <button class="btn-action" style="background:var(--bg);color:var(--text);" onclick="closeOverlay()">Отмена</button>
+  </div>
+</div>
+
+<script>
+  let currentOrderId = null;
+
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + name).classList.add('active');
+  }
+
+  function confirmPickup(id) {
+    const card = document.getElementById('order-' + id);
+    card.querySelector('.status-pill').textContent = 'В пути';
+    card.querySelector('.status-pill').className = 'status-pill pill-transit';
+    card.querySelector('.btn-pickup').textContent = '✓ Забрал';
+    card.querySelector('.btn-pickup').disabled = true;
+    card.querySelector('.btn-pickup').style.opacity = '.5';
+    showToastMsg('Заказ #' + id + ' — в пути!');
+  }
+
+  function confirmDelivered(id) {
+    currentOrderId = id;
+    document.getElementById('overlay-delivered').classList.add('open');
+  }
+
+  function confirmFailed(id) {
+    currentOrderId = id;
+    document.getElementById('overlay-failed').classList.add('open');
+  }
+
+  function finishDelivery() {
+    closeOverlay();
+    removeOrder(currentOrderId);
+    showToastMsg('Заказ #' + currentOrderId + ' доставлен! ✓');
+  }
+
+  function markFailed(reason) {
+    closeOverlay();
+    removeOrder(currentOrderId);
+    showToastMsg('Заказ #' + currentOrderId + ': ' + reason);
+  }
+
+  function removeOrder(id) {
+    const card = document.getElementById('order-' + id);
+    if (card) {
+      card.style.transition = 'opacity .3s, transform .3s';
+      card.style.opacity = '0';
+      card.style.transform = 'translateX(60px)';
+      setTimeout(() => {
+        card.remove();
+        updateCount();
+      }, 300);
+    }
+  }
+
+  function updateCount() {
+    const count = document.querySelectorAll('#tab-active .order-card').length;
+    document.getElementById('active-count').textContent = count;
+    if (count === 0) {
+      document.getElementById('tab-active').innerHTML = `
+        <div class="empty-state">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          <div class="empty-title">Все доставки выполнены!</div>
+          <div class="empty-sub">Новые заказы появятся здесь автоматически</div>
+        </div>`;
+    }
+  }
+
+  function closeOverlay() {
+    document.querySelectorAll('.confirm-overlay').forEach(o => o.classList.remove('open'));
+  }
+
+  function endShift() {
+    if (confirm('Завершить смену?')) window.location.href = 'login.html';
+  }
+
+  // Toast
+  let toastTimer;
+  function showToastMsg(msg) {
+    let t = document.getElementById('mobile-toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'mobile-toast';
+      t.style.cssText = 'position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--mint-text);color:white;padding:12px 20px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;transition:all .3s;z-index:9999;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.15);';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    t.style.transform = 'translateX(-50%) translateY(0)';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.style.opacity = '0';
+      t.style.transform = 'translateX(-50%) translateY(-20px)';
+    }, 2500);
+  }
+
+  // Закрытие оверлея по клику на фон
+  document.querySelectorAll('.confirm-overlay').forEach(o => {
+    o.addEventListener('click', e => { if (e.target === o) closeOverlay(); });
+  });
+</script>
+</body>
+</html>

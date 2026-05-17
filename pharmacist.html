@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PharmaClick — Терминал сотрудника</title>
+  <link rel="stylesheet" href="pharmaclick.css">
+  <link rel="stylesheet" href="terminal.css">
+</head>
+<body class="terminal-body">
+
+  <header class="terminal-header">
+    <div class="logo">PharmaClick <span style="font-size: 14px; opacity: 0.6; font-weight: 400;">Terminal v1.0</span></div>
+    <div class="user-info">
+      <span>Аптека №12 (ул. Центральная, 5)</span>
+      <div style="width: 1px; height: 24px; background: var(--outline);"></div>
+      <span>Фармацевт: Константинов А.В.</span>
+    </div>
+  </header>
+
+  <div class="terminal-container">
+    
+    <aside class="orders-sidebar">
+      <div class="sidebar-title">Очередь заказов</div>
+      <div class="order-list">
+        
+        <div class="order-item active">
+          <div class="order-item-header">
+            <span class="order-id">Заказ #4502</span>
+            <span class="status-tag status-new">Новый</span>
+          </div>
+          <div style="font-size:13px; color:var(--outline-text)">2 позиции • 1 250 ₽</div>
+        </div>
+
+        <div class="order-item">
+          <div class="order-item-header">
+            <span class="order-id">Заказ #4501</span>
+            <span class="status-tag status-wait">Рецепт</span>
+          </div>
+          <div style="font-size:13px; color:var(--outline-text)">1 позиция • Ожидает проверки</div>
+        </div>
+
+      </div>
+    </aside>
+
+    <main class="workspace">
+      
+      <div class="main-content">
+        <section class="card">
+          <div class="card-title">Текущий заказ: #4502</div>
+          <table class="stock-table">
+            <thead>
+              <tr>
+                <th>Товар</th>
+                <th>Кол-во</th>
+                <th>Место на складе</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ацц 600 мг, таб. шипучие №10</td>
+                <td>1 шт</td>
+                <td>Секция А, Полка 3</td>
+                <td><input type="checkbox"></td>
+              </tr>
+              <tr>
+                <td>Витамин С 1000мг №20</td>
+                <td>1 шт</td>
+                <td>Секция В, Полка 1</td>
+                <td><input type="checkbox"></td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <div style="display: flex; gap: 12px; margin-top: 24px;">
+            <button class="btn-terminal btn-terminal-primary">Собрано (Печать этикетки)</button>
+            <button class="btn-terminal btn-terminal-outline">Выдано клиенту</button>
+            <button class="btn-terminal btn-terminal-danger">Отмена</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">Верификация документов</div>
+          <div class="verification-container">
+            <div class="recipe-image-placeholder">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <p>Выберите заказ с рецептом для проверки</p>
+            </div>
+            
+            <div style="display: flex; gap: 12px;">
+              <input type="text" placeholder="Введите номер рецепта" class="terminal-input" style="flex: 1;">
+              <button class="btn-terminal btn-terminal-primary" disabled>Подтвердить</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-content">
+        <section class="card">
+          <div class="card-title">Складской модуль</div>
+          <input type="text" class="terminal-input stock-search" placeholder="Поиск товара на складе...">
+          
+          <table class="stock-table">
+            <tbody>
+              <tr>
+                <td>Нурофен 200мг</td>
+                <td><input type="number" value="14" class="terminal-input qty-control"></td>
+              </tr>
+              <tr>
+                <td>Но-шпа 40мг</td>
+                <td><input type="number" value="8" class="terminal-input qty-control"></td>
+              </tr>
+            </tbody>
+          </table>
+          
+          <button class="btn-terminal btn-terminal-primary" style="width: 100%; margin-top: 20px;">
+            Обновить остатки
+          </button>
+        </section>
+
+        
+      </aside>
+
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<link rel="stylesheet" href="pharmaclick.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекарства — PharmaClick</title>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@100;300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --mint1: #AAF0D1;
+  --mint3: #96DCBD;
+  --mint-text: #2C5F5E;
+  --text: #1A202C;
+  --gray: #718096;
+  --outline: #E2E8F0;
+  --bg: #F7FAFA;
+  --white: #FFFFFF;
+}
+body { font-family: 'Geologica', sans-serif; background: var(--bg); color: var(--text); min-width: 1100px; }
+
+/* ── HEADER ── */
+header { background: var(--white); position: sticky; top: 0; z-index: 200; }
+.header-top { height: 100px; display: flex; align-items: center; padding: 0 128px; position: relative; }
+.logo { font-weight: 900; font-size: 32px; color: var(--mint3); text-decoration: none; letter-spacing: -0.5px; }
+.nav-center { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 16px; align-items: center; }
+.btn-catalog { background: var(--mint1); border: none; border-radius: 12px; height: 40px; padding: 0 16px; display: flex; align-items: center; gap: 10px; font-family: 'Geologica', sans-serif; font-size: 20px; color: var(--mint-text); cursor: pointer; }
+.search-bar { border: 1px solid var(--outline); border-radius: 12px; width: 482px; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; font-family: 'Geologica', sans-serif; font-size: 16px; font-weight: 100; color: var(--gray); }
+.header-icons { position: absolute; right: 128px; display: flex; gap: 28px; align-items: center; }
+.icon-btn { background: none; border: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-family: 'Geologica', sans-serif; font-size: 12px; color: var(--mint-text); }
+.subnav { background: var(--mint1); height: 64px; display: flex; align-items: center; padding: 0 128px; gap: 18px; }
+.subnav a { color: var(--mint-text); font-size: 16px; text-decoration: none; padding: 10px 8px; border-radius: 12px; }
+.subnav a:hover { background: rgba(255,255,255,.4); }
+
+/* ── BREADCRUMB ── */
+.topbar { padding: 16px 128px 12px; display: flex; align-items: center; justify-content: space-between; }
+.breadcrumb { font-size: 12px; color: var(--gray); }
+.breadcrumb a { color: var(--gray); text-decoration: none; }
+.sort-btn { background: var(--mint1); border: none; border-radius: 12px; height: 32px; padding: 0 12px; display: flex; align-items: center; gap: 4px; font-family: 'Geologica', sans-serif; font-size: 12px; color: var(--mint-text); cursor: pointer; }
+
+/* ── LAYOUT ── */
+.layout { display: flex; padding: 0 128px 80px; gap: 0; align-items: flex-start; }
+
+/* ── SIDEBAR ── */
+.sidebar { width: 281px; flex-shrink: 0; background: var(--white); border-radius: 12px; padding: 24px 24px 24px 24px; }
+.sidebar-inner { display: flex; flex-direction: column; gap: 36px; }
+.sb-group { display: flex; flex-direction: column; gap: 16px; font-size: 16px; font-weight: 400; line-height: 1.3; }
+.sb-title { color: var(--mint-text); cursor: pointer; }
+.sb-title:hover { opacity: .75; }
+.sb-links { display: flex; flex-direction: column; gap: 12px; }
+.sb-link { color: var(--gray); text-decoration: none; font-size: 16px; font-weight: 400; line-height: 1.3; }
+.sb-link:hover { color: var(--mint-text); }
+
+/* ── PRODUCTS ── */
+.products { flex: 1; padding-left: 22px; }
+.grid { display: grid; grid-template-columns: repeat(3, 281px); gap: 22px; }
+
+/* ── CARD ── */
+.card { background: var(--white); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 12px; width: 281px; }
+.card-img { width: 265px; height: 252px; border-radius: 4px; position: relative; overflow: hidden; flex-shrink: 0; }
+.card-img img.prod { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.card-img button.heart { position: absolute; top: 12px; right: 12px; background: none; border: none; cursor: pointer; padding: 0; opacity: .6; }
+.card-img button.heart:hover { opacity: 1; }
+.card-body { display: flex; flex-direction: column; gap: 12px; }
+.card-name { font-size: 16px; font-weight: 400; color: var(--text); line-height: 1.3; }
+.card-price { font-size: 24px; font-weight: 600; color: var(--text); line-height: 1.2; }
+.btn-cart { background: var(--mint1); border: none; border-radius: 12px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 10px; font-family: 'Geologica', sans-serif; font-size: 20px; color: var(--mint-text); cursor: pointer; width: 100%; }
+.btn-cart:hover { opacity: .85; }
+
+/* ── PAGINATION ── */
+.pagination { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 40px; }
+.pg-btn { background: transparent; border: none; border-radius: 8px; padding: 8px 12px; font-family: 'Geologica', sans-serif; font-size: 16px; color: var(--text); cursor: pointer; line-height: 1; }
+.pg-btn:hover { background: var(--mint1); }
+.pg-btn.active { background: var(--mint3); color: var(--white); }
+.pg-arr { background: transparent; border: none; border-radius: 8px; padding: 8px 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.pg-arr:hover { background: var(--mint1); }
+.pg-dots { font-size: 16px; font-weight: 700; color: var(--text); padding: 0 4px; }
+
+/* ── FOOTER ── */
+footer { margin-top: 80px; position: relative; min-height: 526px; overflow: hidden; background: linear-gradient(180deg, #e8f5ee 0%, #AAF0D1 100%); }
+.footer-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.footer-content { position: relative; z-index: 2; padding: 64px 128px; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 40px; align-items: start; }
+.footer-logo { font-size: 32px; font-weight: 900; color: var(--text); }
+.footer-contacts { font-size: 20px; color: var(--text); display: flex; flex-direction: column; gap: 8px; margin-top: 80px; }
+.footer-col { display: flex; flex-direction: column; gap: 20px; }
+.footer-col-title { font-size: 20px; font-weight: 400; color: var(--text); }
+.footer-links { display: flex; flex-direction: column; gap: 8px; }
+.footer-link { font-size: 20px; font-weight: 300; color: var(--gray); text-decoration: none; transition: color .2s; }
+.footer-link:hover { color: var(--mint-text); }
+
+  /* ─── CATALOG OVERLAY ─── */
+  .catalog-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 148;
+  }
+  .catalog-overlay.open { display: block; }
+
+  /* blur page content when catalog is open */
+  body.catalog-open > *:not(header):not(.catalog-overlay) {
+    filter: blur(3px);
+    pointer-events: none;
+  }
+
+  /* ─── CATALOG DROPDOWN ─── */
+  .catalog-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 128px;
+    right: 128px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.14);
+    z-index: 300;
+    overflow: hidden;
+  }
+  .catalog-dropdown.open { display: flex; }
+
+  .catalog-inner {
+    display: flex;
+    width: 100%;
+    min-height: 420px;
+  }
+
+  /* Left sidebar */
+  .catalog-left {
+    width: 260px;
+    flex-shrink: 0;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-right: 1px solid var(--outline);
+  }
+
+  .catalog-left-btn {
+    background: transparent;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 24px;
+    font-family: 'Geologica', sans-serif;
+    font-size: 20px;
+    color: var(--mint-text);
+    cursor: pointer;
+    text-align: left;
+    transition: background .15s;
+    font-weight: 400;
+    width: 100%;
+  }
+  .catalog-left-btn:hover { background: rgba(170,240,209,0.4); }
+  .catalog-left-btn.active {
+    background: var(--mint1);
+    font-weight: 400;
+  }
+
+  .catalog-right {
+    flex: 1;
+    padding: 24px 32px;
+    display: none;
+    overflow-y: auto;
+    max-height: 520px;
+  }
+  .catalog-right.active { display: flex; gap: 32px; align-items: flex-start; }
+
+  .catalog-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .catalog-group { margin-bottom: 36px; }
+  .catalog-group:last-child { margin-bottom: 0; }
+
+  .catalog-group-title {
+    font-family: 'Geologica', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1A202C;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  .catalog-link {
+    display: block;
+    font-family: 'Geologica', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(44, 95, 94, 0.65);
+    text-decoration: none;
+    padding: 4px 0;
+    line-height: 1.45;
+    transition: color .15s;
+  }
+  .catalog-link:hover { color: var(--mint-text); }
+
+  /* открытое состояние кнопки */
+  .btn-catalog.open {
+    background: white;
+    border: 1.5px solid var(--outline);
+  }
+  .catalog-icon-x { display: none; }
+  .btn-catalog.open .catalog-icon-menu { display: none; }
+  .btn-catalog.open .catalog-icon-x { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <a href="index.html" class="logo">PharmaClick</a>
+    <div class="nav-center">
+      <button class="btn-catalog" id="catalogBtn" onclick="toggleCatalog()">
+        <svg class="catalog-icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg class="catalog-icon-x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+        Каталог
+      </button>
+      <div class="search-bar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Поиск
+      </div>
+    </div>
+    <div class="header-icons">
+      <div class="cart-icon-wrap">
+        <span id="cart-badge">0</span>
+        <button class="icon-btn" onclick="window.location.href='korzina.html'">
+          <img src="images/Shopping_cart.svg" width="24" height="24" alt="">
+          Корзина
+        </button>
+      </div>
+      <button class="icon-btn">
+        <img src="images/User.svg" width="24" height="24" alt="">
+        Кабинет
+      </button>
+    </div>
+  </div>
+  <nav class="subnav">
+    <a href="#">Витамины</a>
+    <a href="#">Гигиена</a>
+    <a href="#">Медтехника</a>
+    <a href="#">Акции</a>
+  </nav>
+
+  <!-- CATALOG DROPDOWN -->
+  <div class="catalog-dropdown" id="catalogDropdown">
+    <div class="catalog-inner">
+
+      <!-- LEFT: main categories -->
+      <div class="catalog-left">
+        <button class="catalog-left-btn active" data-tab="lekarstva" onmouseenter="showTab('lekarstva')" onclick="openPage('lekarstva')">Лекарства</button>
+        <button class="catalog-left-btn" data-tab="vitaminy" onmouseenter="showTab('vitaminy')" onclick="openPage('vitaminy')">Витамины</button>
+        <button class="catalog-left-btn" data-tab="gigiena" onmouseenter="showTab('gigiena')" onclick="openPage('gigiena')">Гигиена</button>
+        <button class="catalog-left-btn" data-tab="medtehnika" onmouseenter="showTab('medtehnika')" onclick="openPage('medtehnika')">Медтехника</button>
+      </div>
+
+      <!-- RIGHT: Лекарства -->
+      <div class="catalog-right active" id="tab-lekarstva">
+        <div class="catalog-col">
+          <div class="catalog-group">
+            <div class="catalog-group-title">Антибактериальные средства</div>
+            <a href="#" class="catalog-link">Антибиотики</a>
+            <a href="#" class="catalog-link">Антисептические и дезинфицирующие препараты</a>
+            <a href="#" class="catalog-link">Противомикробные препараты</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Болезни крови</div>
+            <a href="#" class="catalog-link">Антикоагулянты и антиагреганты</a>
+            <a href="#" class="catalog-link">Кровоостанавливающие препараты</a>
+            <a href="#" class="catalog-link">От анемии</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Витамины</div>
+            <a href="#" class="catalog-link">Витамин С, аскорбиновая кислота</a>
+            <a href="#" class="catalog-link">Магний, Кальций, D3</a>
+            <a href="#" class="catalog-link">Макро- и микроэлементы</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Лечение астмы</div>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Лечение геморроя</div>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Лечение диабета</div>
+            <a href="#" class="catalog-link">Гипогликемические препараты</a>
+            <a href="#" class="catalog-link">Инсулины</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Лечение зрения</div>
+            <a href="#" class="catalog-link">Гели, мази для глаз</a>
+            <a href="#" class="catalog-link">Глазные капли</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Лечение слуха</div>
+            <a href="#" class="catalog-link">Ушные капли</a>
+          </div>
+        </div>
+        <div class="catalog-col">
+          <div class="catalog-group">
+            <div class="catalog-group-title">Заболевания опорно-двигательного аппарата</div>
+            <a href="#" class="catalog-link">Корректоры метаболизма костной ткани</a>
+            <a href="#" class="catalog-link">Корректоры метаболизма хрящевой ткани</a>
+            <a href="#" class="catalog-link">НПВС для наружного применения</a>
+            <a href="#" class="catalog-link">От растяжений и ушибов</a>
+            <a href="#" class="catalog-link">Противовоспалительные препараты</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Заболевания полости рта и зубов</div>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Иммунная система</div>
+            <a href="#" class="catalog-link">Иммуностимуляторы</a>
+            <a href="#" class="catalog-link">Интерфероны</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">От паразитов</div>
+            <a href="#" class="catalog-link">От глистов</a>
+            <a href="#" class="catalog-link">От чесотки, вшей</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Пищеварительная система</div>
+            <a href="#" class="catalog-link">Антацидные препараты</a>
+            <a href="#" class="catalog-link">Гепатопротекторы</a>
+            <a href="#" class="catalog-link">Желчегонные</a>
+            <a href="#" class="catalog-link">От гастрита и язвы</a>
+            <a href="#" class="catalog-link">От метеоризма</a>
+            <a href="#" class="catalog-link">От тошноты и рвоты</a>
+            <a href="#" class="catalog-link">Пробиотики и пребиотики</a>
+            <a href="#" class="catalog-link">Противодиарейные препараты</a>
+            <a href="#" class="catalog-link">Слабительные препараты</a>
+          </div>
+        </div>
+        <div class="catalog-col">
+          <div class="catalog-group">
+            <div class="catalog-group-title">ОРВИ и ОРЗ</div>
+            <a href="#" class="catalog-link">Вспомогательные препараты при простуде</a>
+            <a href="#" class="catalog-link">Жаропонижающие препараты</a>
+            <a href="#" class="catalog-link">Лечение насморка</a>
+            <a href="#" class="catalog-link">От боли в горле</a>
+            <a href="#" class="catalog-link">От кашля</a>
+            <a href="#" class="catalog-link">Противовирусные препараты</a>
+            <a href="#" class="catalog-link">Противопростудные препараты</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Обезболивающие, анестетики</div>
+            <a href="#" class="catalog-link">Болеутоляющие препараты</a>
+            <a href="#" class="catalog-link">Для анестезии</a>
+            <a href="#" class="catalog-link">Мышечные релаксанты</a>
+            <a href="#" class="catalog-link">От мигрени</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">От аллергии</div>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Сердечно-сосудистые</div>
+            <a href="#" class="catalog-link">Антиаритмические препараты</a>
+            <a href="#" class="catalog-link">Гипотензивные препараты</a>
+            <a href="#" class="catalog-link">Для улучшения кровообращения</a>
+            <a href="#" class="catalog-link">Сердечные препараты</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Нервная система</div>
+            <a href="#" class="catalog-link">Антидепрессанты</a>
+            <a href="#" class="catalog-link">Ноотропы</a>
+            <a href="#" class="catalog-link">От бессонницы</a>
+            <a href="#" class="catalog-link">Успокоительные</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Урология и нефрология</div>
+            <a href="#" class="catalog-link">Диуретики</a>
+            <a href="#" class="catalog-link">От цистита</a>
+            <a href="#" class="catalog-link">Урологические сборы</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Витамины -->
+      <div class="catalog-right" id="tab-vitaminy">
+        <div class="catalog-col">
+          <div class="catalog-group">
+            <div class="catalog-group-title">Антиоксиданты</div>
+            <a href="#" class="catalog-link">Витамин Е</a>
+            <a href="#" class="catalog-link">Витамин С</a>
+            <a href="#" class="catalog-link">Коэнзим Q10</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">БАДы и добавки</div>
+            <a href="#" class="catalog-link">Для иммунитета</a>
+            <a href="#" class="catalog-link">Для сердца и сосудов</a>
+            <a href="#" class="catalog-link">Для суставов</a>
+            <a href="#" class="catalog-link">Для энергии и тонуса</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Витамин A</div>
+            <a href="#" class="catalog-link">Ретинол</a>
+            <a href="#" class="catalog-link">Бета-каротин</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Витамин B</div>
+            <a href="#" class="catalog-link">B1 (тиамин)</a>
+            <a href="#" class="catalog-link">B6 (пиридоксин)</a>
+            <a href="#" class="catalog-link">B12 (цианокобаламин)</a>
+            <a href="#" class="catalog-link">Фолиевая кислота (B9)</a>
+          </div>
+        </div>
+        <div class="catalog-col">
+          <div class="catalog-group">
+            <div class="catalog-group-title">Витамин C</div>
+            <a href="#" class="catalog-link">Аскорбиновая кислота</a>
+            <a href="#" class="catalog-link">Витамин C с шиповником</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Витамин D</div>
+            <a href="#" class="catalog-link">Витамин D3</a>
+            <a href="#" class="catalog-link">D3 + K2</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Витаминные комплексы</div>
+            <a href="#" class="catalog-link">Для беременных</a>
+            <a href="#" class="catalog-link">Для детей</a>
+            <a href="#" class="catalog-link">Для мужчин</a>
+            <a href="#" class="catalog-link">Для пожилых</a>
+            <a href="#" class="catalog-link">Для спортсменов</a>
+            <a href="#" class="catalog-link">Для взрослых</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Железо и препараты крови</div>
+            <a href="#" class="catalog-link">Препараты железа</a>
+            <a href="#" class="catalog-link">Гематоген</a>
+          </div>
+        </div>
+        <div class="catalog-col">
+          <div class="catalog-group">
+            <div class="catalog-group-title">Минералы и микроэлементы</div>
+            <a href="#" class="catalog-link">Кальций</a>
+            <a href="#" class="catalog-link">Магний</a>
+            <a href="#" class="catalog-link">Цинк</a>
+            <a href="#" class="catalog-link">Селен</a>
+            <a href="#" class="catalog-link">Йод</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Омега и жирные кислоты</div>
+            <a href="#" class="catalog-link">Омега-3</a>
+            <a href="#" class="catalog-link">Рыбий жир</a>
+            <a href="#" class="catalog-link">Льняное масло</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Пробиотики и пребиотики</div>
+            <a href="#" class="catalog-link">Лактобактерии</a>
+            <a href="#" class="catalog-link">Бифидобактерии</a>
+            <a href="#" class="catalog-link">Комплексные пробиотики</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Гигиена -->
+      <div class="catalog-right" id="tab-gigiena">
+        <div class="catalog-col">
+          <div class="catalog-group">
+            <div class="catalog-group-title">Гигиена полости рта</div>
+            <a href="#" class="catalog-link">Зубные пасты</a>
+            <a href="#" class="catalog-link">Зубные нити и ёршики</a>
+            <a href="#" class="catalog-link">Зубные щётки</a>
+            <a href="#" class="catalog-link">Ополаскиватели</a>
+            <a href="#" class="catalog-link">Отбеливающие средства</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Гигиена при болезнях</div>
+            <a href="#" class="catalog-link">Перевязочные материалы</a>
+            <a href="#" class="catalog-link">Пластыри</a>
+            <a href="#" class="catalog-link">Средства от пролежней</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Дезинфекция и антисептики</div>
+            <a href="#" class="catalog-link">Антисептики для рук</a>
+            <a href="#" class="catalog-link">Дезинфицирующие средства</a>
+            <a href="#" class="catalog-link">Медицинские маски</a>
+          </div>
+        </div>
+        <div class="catalog-col">
+          <div class="catalog-group">
+            <div class="catalog-group-title">Детская гигиена</div>
+            <a href="#" class="catalog-link">Влажные салфетки</a>
+            <a href="#" class="catalog-link">Детские крема и масла</a>
+            <a href="#" class="catalog-link">Детские шампуни и гели</a>
+            <a href="#" class="catalog-link">Подгузники</a>
+            <a href="#" class="catalog-link">Присыпки</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Женская гигиена</div>
+            <a href="#" class="catalog-link">Интимная гигиена</a>
+            <a href="#" class="catalog-link">Менструальные чаши</a>
+            <a href="#" class="catalog-link">Прокладки и тампоны</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Средства для бритья</div>
+            <a href="#" class="catalog-link">Гели и пены для бритья</a>
+            <a href="#" class="catalog-link">Лезвия и станки</a>
+            <a href="#" class="catalog-link">Средства после бритья</a>
+          </div>
+        </div>
+        <div class="catalog-col">
+          <div class="catalog-group">
+            <div class="catalog-group-title">Уход за волосами</div>
+            <a href="#" class="catalog-link">Кондиционеры</a>
+            <a href="#" class="catalog-link">Маски для волос</a>
+            <a href="#" class="catalog-link">Средства от перхоти</a>
+            <a href="#" class="catalog-link">Шампуни</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Уход за кожей</div>
+            <a href="#" class="catalog-link">Дезодоранты и антиперспиранты</a>
+            <a href="#" class="catalog-link">Кремы для тела</a>
+            <a href="#" class="catalog-link">Средства для душа</a>
+            <a href="#" class="catalog-link">Солнцезащитные средства</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Уход за ногами</div>
+            <a href="#" class="catalog-link">Кремы для ног</a>
+            <a href="#" class="catalog-link">Средства от мозолей</a>
+            <a href="#" class="catalog-link">Средства от потливости</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Медтехника -->
+      <div class="catalog-right" id="tab-medtehnika">
+        <div class="catalog-col">
+          <div class="catalog-group">
+            <div class="catalog-group-title">Диагностика</div>
+            <a href="#" class="catalog-link">Глюкометры</a>
+            <a href="#" class="catalog-link">Пульсоксиметры</a>
+            <a href="#" class="catalog-link">Термометры</a>
+            <a href="#" class="catalog-link">Тест-полоски</a>
+            <a href="#" class="catalog-link">Тонометры</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Ингаляторы и небулайзеры</div>
+            <a href="#" class="catalog-link">Компрессорные небулайзеры</a>
+            <a href="#" class="catalog-link">Меш-небулайзеры</a>
+            <a href="#" class="catalog-link">Паровые ингаляторы</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Контактные линзы</div>
+            <a href="#" class="catalog-link">Дневные линзы</a>
+            <a href="#" class="catalog-link">Месячные линзы</a>
+            <a href="#" class="catalog-link">Растворы для линз</a>
+          </div>
+        </div>
+        <div class="catalog-col">
+          <div class="catalog-group">
+            <div class="catalog-group-title">Массажёры</div>
+            <a href="#" class="catalog-link">Массажёры для спины</a>
+            <a href="#" class="catalog-link">Массажёры для ног</a>
+            <a href="#" class="catalog-link">Перкуссионные массажёры</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Ортопедия</div>
+            <a href="#" class="catalog-link">Бандажи и ортезы</a>
+            <a href="#" class="catalog-link">Компрессионный трикотаж</a>
+            <a href="#" class="catalog-link">Корсеты и пояса</a>
+            <a href="#" class="catalog-link">Стельки ортопедические</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Слуховые аппараты</div>
+            <a href="#" class="catalog-link">Внутриканальные</a>
+            <a href="#" class="catalog-link">Заушные</a>
+          </div>
+        </div>
+        <div class="catalog-col">
+          <div class="catalog-group">
+            <div class="catalog-group-title">Средства реабилитации</div>
+            <a href="#" class="catalog-link">Инвалидные коляски</a>
+            <a href="#" class="catalog-link">Костыли и трости</a>
+            <a href="#" class="catalog-link">Ходунки</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Физиотерапия</div>
+            <a href="#" class="catalog-link">Аппараты магнитотерапии</a>
+            <a href="#" class="catalog-link">Грелки и пояса</a>
+            <a href="#" class="catalog-link">Лазерные приборы</a>
+            <a href="#" class="catalog-link">УФ-лампы</a>
+          </div>
+          <div class="catalog-group">
+            <div class="catalog-group-title">Экспресс-тесты</div>
+            <a href="#" class="catalog-link">Тесты на беременность</a>
+            <a href="#" class="catalog-link">Тесты на COVID-19</a>
+            <a href="#" class="catalog-link">Тесты на овуляцию</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</header>
+
+<div class="catalog-overlay" id="catalogOverlay" onclick="closeCatalog()"></div>
+
+<div class="topbar">
+  <div class="breadcrumb"><a href="index.html">Главная</a> / Лекарства</div>
+  <button class="sort-btn">
+    По популярности
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="sb-group">
+        <span class="sb-title">Антибактериальные средства</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Антибиотики</a>
+          <a href="#" class="sb-link">Антисептичесикие и дезинфицирующие препараты</a>
+          <a href="#" class="sb-link">Противомикробные препараты</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Болезни крови</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Антикоагулянты и антиагреганты</a>
+          <a href="#" class="sb-link">Кровоостанавливающие препараты</a>
+          <a href="#" class="sb-link">От анемии</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Витамины</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Витамин С, аскорбиновая кислота</a>
+          <a href="#" class="sb-link">Магний, Кальций, D3</a>
+          <a href="#" class="sb-link">Макро- и микроэлементы</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Заболевания опорно-двигательного препарата</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Корректоры метаболизма костной ткани</a>
+          <a href="#" class="sb-link">Корректоры метаболизма хрящевой ткани</a>
+          <a href="#" class="sb-link">НПВС для наружного применения</a>
+          <a href="#" class="sb-link">От растяжений и ушибов</a>
+          <a href="#" class="sb-link">Противовоспалительные препараты</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Заболевания полости рта и зубов</span>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Иммунная система</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Иммуностимуляторы</a>
+          <a href="#" class="sb-link">Интерфероны</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">ОРВИ и ОРЗ</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Вспомогательные препараты при простуде</a>
+          <a href="#" class="sb-link">Жаропонижающие препараты</a>
+          <a href="#" class="sb-link">Лечение насморка</a>
+          <a href="#" class="sb-link">От боли в горле</a>
+          <a href="#" class="sb-link">От кашля</a>
+          <a href="#" class="sb-link">Противовирусные препараты</a>
+          <a href="#" class="sb-link">Противопростудные препараты</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Обезболивающие, анестетики</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Болеутоляющие препараты</a>
+          <a href="#" class="sb-link">Для анестезии</a>
+          <a href="#" class="sb-link">Мышечные релаксанты</a>
+          <a href="#" class="sb-link">От мигрени</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">От аллергии</span>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Лечение астмы</span>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Лечение геморроя</span>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Лечение диабета</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Гипогликемические препараты</a>
+          <a href="#" class="sb-link">Инсулины</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Лечение зрения</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Гели, мази для глаз</a>
+          <a href="#" class="sb-link">Глазные капли</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Лечение слуха</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Ушные капли</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Нервная система</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Антидепрессанты</a>
+          <a href="#" class="sb-link">Ноотропы</a>
+          <a href="#" class="sb-link">От бессонницы</a>
+          <a href="#" class="sb-link">Успокоительные</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">От паразитов</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">От глистов</a>
+          <a href="#" class="sb-link">От чесотки, вшей</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Пищеварительная система</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Антацидные препараты</a>
+          <a href="#" class="sb-link">Гепатопротекторы</a>
+          <a href="#" class="sb-link">Желчегонные</a>
+          <a href="#" class="sb-link">От гастрита и язвы</a>
+          <a href="#" class="sb-link">От метеоризма</a>
+          <a href="#" class="sb-link">От тошноты и рвоты</a>
+          <a href="#" class="sb-link">Пробиотики и пребиотики</a>
+          <a href="#" class="sb-link">Противодиарейные препараты</a>
+          <a href="#" class="sb-link">Слабительные препараты</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Сердечно-сосудистые</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Антиаритмические препараты</a>
+          <a href="#" class="sb-link">Гипотензивные препараты</a>
+          <a href="#" class="sb-link">Для улучшения кровообращения</a>
+          <a href="#" class="sb-link">Сердечные препараты</a>
+        </div>
+      </div>
+      <div class="sb-group">
+        <span class="sb-title">Урология и нефрология</span>
+        <div class="sb-links">
+          <a href="#" class="sb-link">Диуретики</a>
+          <a href="#" class="sb-link">От цистита</a>
+          <a href="#" class="sb-link">Урологические сборы</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- PRODUCTS GRID -->
+  <div class="products">
+    <div class="grid">
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/bronhipret.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Бронхипрет">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Бронхипрет, раствор 100 мл</div>
+          <div class="card-price">21.47 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'bronhipret',name:'Бронхипрет, раствор 100 мл',price:21.47,img:'images/lekarstva/bronhipret.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <a href="tovar.html" style="text-decoration:none;color:inherit;display:contents;">
+      <div class="card" style="cursor:pointer;">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/acc_600.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="АЦЦ">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Ацц 600 мг, таблетки шипучие</div>
+          <div class="card-price">13.67 р.</div>
+          <button class="btn-cart" onclick="event.preventDefault(); event.stopPropagation(); Cart.add({id:'acc_600',name:'Ацц 600 мг, таблетки шипучие',price:13.67,img:'images/lekarstva/acc_600.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+      </a>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/teraflex.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Терафлекс">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Терафлекс, капсулы</div>
+          <div class="card-price">72.78 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'teraflex',name:'Терафлекс, капсулы',price:72.78,img:'images/lekarstva/teraflex.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/groprinosin.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Гроприносин">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Гроприносин, таблетки 500 мг</div>
+          <div class="card-price">41.15 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'groprinosin',name:'Гроприносин, таблетки 500 мг',price:41.15,img:'images/lekarstva/groprinosin.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/ibuklin.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Ибуклин">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Ибуклин, таблетки 400мг+325мг</div>
+          <div class="card-price">7.97 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'ibuklin',name:'Ибуклин, таблетки 400мг+325мг',price:7.97,img:'images/lekarstva/ibuklin.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/ibufen_forte.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Ибуфен">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Ибуфен Форте 200 мг/5 мл</div>
+          <div class="card-price">12.94 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'ibufen',name:'Ибуфен Форте 200 мг/5 мл',price:12.94,img:'images/lekarstva/ibufen_forte.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/doksicilin.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Доксициклин">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Доксицилин, капсулы 100 мг</div>
+          <div class="card-price">3.07 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'doksitsilin',name:'Доксицилин, капсулы 100 мг',price:3.07,img:'images/lekarstva/doksicilin.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/triderm.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Тридерм">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Тридерм мазь, 15 г</div>
+          <div class="card-price">26.42 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'triderm',name:'Тридерм мазь, 15 г',price:26.42,img:'images/lekarstva/triderm.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/sudoroginum.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Судорогинум">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Судорогинум 550 мг, таблетки</div>
+          <div class="card-price">12.26 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'sudorogunum',name:'Судорогинум 550 мг, таблетки',price:12.26,img:'images/lekarstva/sudoroginum.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/optinol.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Оптинол">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Оптинол 10 мл флакон</div>
+          <div class="card-price">24.67 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'optinol',name:'Оптинол 10 мл флакон',price:24.67,img:'images/lekarstva/optinol.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/akard.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Акард">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Акард 75 мг таблетки</div>
+          <div class="card-price">8.88 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'akard',name:'Акард 75 мг таблетки',price:8.88,img:'images/lekarstva/akard.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/nafazolin.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Нафазолин">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Нафазолин 1 мг/мл капли 30мл</div>
+          <div class="card-price">3.23 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'nafazolin',name:'Нафазолин 1 мг/мл капли 30мл',price:3.23,img:'images/lekarstva/nafazolin.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/ibuprofen_max.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Ибупрофен Max">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Ибупрофен Max 400мг таблетки</div>
+          <div class="card-price">5.48 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'ibuprofen_max',name:'Ибупрофен Max 400мг таблетки',price:5.48,img:'images/lekarstva/ibuprofen_max.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/ksilin.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Ксилин">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Ксилин 1 мг/мл капли назальные</div>
+          <div class="card-price">3.47 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'ksilin',name:'Ксилин 1 мг/мл капли назальные',price:3.47,img:'images/lekarstva/ksilin.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img">
+          <img class="prod" src="images/lekarstva/magnia_sulfat.jpg" width="265" height="200"%3E%3Crect width="265" height="200" fill="%23ffffff"/%3E%3C/svg%3E" alt="Магния сульфат">
+          <button class="heart"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#718096" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+        </div>
+        <div class="card-body">
+          <div class="card-name">Магния сульфат порошок</div>
+          <div class="card-price">1.22 р.</div>
+          <button class="btn-cart" onclick="Cart.add({id:'magniy',name:'Магния сульфат порошок',price:1.22,img:'images/lekarstva/magnia_sulfat.jpg'})"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C5F5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg>В корзину</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <button class="pg-arr">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A202C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="pg-btn active">1</button>
+      <button class="pg-btn">2</button>
+      <button class="pg-btn">3</button>
+      <span class="pg-dots">...</span>
+      <button class="pg-btn">10</button>
+      <button class="pg-arr">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A202C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  
+  <div class="footer-content">
+    <div>
+      <div class="footer-logo">PharmaClick</div>
+      <div class="footer-contacts">
+        <span>+375 (44) 111-11-11</span>
+        <span>help@pharmaclick.by</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-title">О компании</span>
+      <div class="footer-links">
+        <a href="#" class="footer-link">О сервисе</a>
+        <a href="#" class="footer-link">Контактная информация</a>
+      </div>
+      <span class="footer-col-title">Помощь</span>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Как сделать заказ</a>
+        <a href="#" class="footer-link">Бренды</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-title">Юридическая информация</span>
+      <div class="footer-links">
+        <a href="#" class="footer-link">Политика обработки персональных данных</a>
+        <a href="#" class="footer-link">Политика обработки файлов cookie</a>
+        <a href="#" class="footer-link">Пользовательское соглашение</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleCatalog() {
+    const dropdown = document.getElementById('catalogDropdown');
+    const btn = document.getElementById('catalogBtn');
+    const overlay = document.getElementById('catalogOverlay');
+    const isOpen = dropdown.classList.toggle('open');
+    btn.classList.toggle('open', isOpen);
+    overlay.classList.toggle('open', isOpen);
+    document.body.classList.toggle('catalog-open', isOpen);
+  }
+
+  function closeCatalog() {
+    document.getElementById('catalogDropdown').classList.remove('open');
+    document.getElementById('catalogBtn').classList.remove('open');
+    document.getElementById('catalogOverlay').classList.remove('open');
+    document.body.classList.remove('catalog-open');
+  }
+
+  function showTab(tabId) {
+    document.querySelectorAll('.catalog-right').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.catalog-left-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    document.querySelector('[data-tab="' + tabId + '"]').classList.add('active');
+  }
+
+  function openPage(section) {
+    const pages = {
+      'lekarstva': 'lekarstva.html',
+      'vitaminy': 'lekarstva.html',
+      'gigiena': 'lekarstva.html',
+      'medtehnika': 'lekarstva.html'
+    };
+    if (pages[section]) window.location.href = pages[section];
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeCatalog();
+  });
+</script>
+<script src="cart.js"></script>
+</body>
+</html>

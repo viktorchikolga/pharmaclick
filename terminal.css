@@ -1,0 +1,249 @@
+/* PharmaClick — Terminal CSS
+   Стили для интерфейса сотрудника (фармацевта)
+*/
+
+:root {
+  --sidebar-width: 320px;
+}
+
+/* ─── ОБЩАЯ ПЛАНИРОВКА ТЕРМИНАЛА ─── */
+body.terminal-body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  min-width: 1000px;
+}
+
+.terminal-header {
+  background: var(--white);
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  box-shadow: 0 1px 0 var(--outline);
+  z-index: 100;
+}
+
+.terminal-header .logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mint-text);
+}
+
+.terminal-header .user-info {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--mint-text);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.terminal-container {
+  display: flex;
+  flex: 1;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* ─── ОЧЕРЕДЬ ЗАКАЗОВ (SIDEBAR) ─── */
+.orders-sidebar {
+  width: var(--sidebar-width);
+  background: var(--white);
+  border-right: 1px solid var(--outline);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-title {
+  padding: 24px;
+  font-size: 18px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--outline);
+  background: #fcfdfd;
+}
+
+.order-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.order-item {
+  padding: 20px;
+  border-bottom: 1px solid var(--outline);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.order-item:hover {
+  background: var(--bg);
+}
+
+.order-item.active {
+  background: #f0fdf4;
+  border-left: 4px solid var(--mint3);
+}
+
+.order-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.order-id {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* СТАТУСЫ */
+.status-tag {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-new { background: #dcfce7; color: #166534; }
+.status-wait { background: #fee2e2; color: #b91c1c; }
+.status-ready { background: #e0f2fe; color: #0369a1; }
+
+/* ─── РАБОЧАЯ ЗОНА (WORKSPACE) ─── */
+.workspace {
+  flex: 1;
+  padding: 32px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 24px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+  border: 1px solid var(--outline);
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ТАБЛИЦЫ */
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stock-table th {
+  text-align: left;
+  padding: 12px;
+  color: var(--outline-text);
+  font-weight: 500;
+  font-size: 13px;
+  border-bottom: 2px solid var(--bg);
+}
+
+.stock-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--outline);
+  font-size: 14px;
+}
+
+/* БЛОК ВЕРИФИКАЦИИ */
+.verification-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.recipe-image-placeholder {
+  border: 2px dashed var(--outline);
+  border-radius: 12px;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+  color: var(--outline-text);
+  gap: 10px;
+}
+
+/* ИНПУТЫ И КНОПКИ ТЕРМИНАЛА */
+.terminal-input {
+  padding: 12px 16px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.terminal-input:focus {
+  border-color: var(--mint3);
+}
+
+.btn-terminal {
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  font-family: 'Geologica', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-terminal:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-terminal-primary {
+  background: var(--mint3);
+  color: var(--mint-text);
+}
+
+.btn-terminal-primary:hover:not(:disabled) {
+  background: var(--mint1);
+}
+
+.btn-terminal-outline {
+  background: transparent;
+  border: 1px solid var(--outline);
+  color: var(--text);
+}
+
+.btn-terminal-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* СКЛАДСКИЕ КОРРЕКТИРОВКИ */
+.qty-control {
+  width: 70px;
+  text-align: center;
+}
+
+.stock-search {
+  width: 100%;
+  margin-bottom: 20px;
+}
